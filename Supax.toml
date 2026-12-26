@@ -9,6 +9,7 @@ repository = "https://github.com/supax0/redis"
 ar = "ريديس"
 
 [dependencies]
+c_vectors = "0.1.2"
 tls_ffi = "0.1.2"
 
 [dev-dependencies]

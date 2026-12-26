@@ -58,7 +58,7 @@ supax add redis
 
 ## Dependencies
 
-Installed automatically: [tls_ffi](https://github.com/supax0/tls_ffi)
+Installed automatically: [c_vectors](https://github.com/supax0/c_vectors) and [tls_ffi](https://github.com/supax0/tls_ffi)
 
 ## License
 
