@@ -1,0 +1,18 @@
+[package]
+name = "redis"
+version = "0.1.2"
+description = "Redis client with Arabic and English names"
+license = "MIT"
+repository = "https://github.com/supax0/redis"
+
+[package.names]
+ar = "ريديس"
+
+[dependencies]
+tls_ffi = "0.1.2"
+
+[dev-dependencies]
+tls = "0.1.2"
+
+[lib]
+path = "src/redis.sn"

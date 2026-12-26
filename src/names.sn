@@ -1,0 +1,4 @@
+// The names of hiredis's headers; its C files come with them.
+@@اسمح(استيرادات_غير_مستعملة)
+استورد ريديس.مصدر;
+عام استورد "redis_names.h";

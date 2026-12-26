@@ -1,0 +1,25 @@
+// Reading replies from bytes, without a connection.
+استورد ريديس.أسماء;
+
+عام مرادف redisReader = redisReader;
+عام مرادف قارئ = redisReader;
+عام مرادف redisReaderCreate = redisReaderCreate;
+عام مرادف أنشئ_قارئا = redisReaderCreate;
+عام مرادف redisReaderCreateWithFunctions = redisReaderCreateWithFunctions;
+عام مرادف أنشئ_قارئا_بدوال = redisReaderCreateWithFunctions;
+عام مرادف redisReaderFree = redisReaderFree;
+عام مرادف حرر_القارئ = redisReaderFree;
+عام مرادف redisReaderFeed = redisReaderFeed;
+عام مرادف غذ_القارئ = redisReaderFeed;
+عام مرادف redisReaderGetReply = redisReaderGetReply;
+عام مرادف خذ_رد_القارئ = redisReaderGetReply;
+عام مرادف redisReplyObjectFunctions = redisReplyObjectFunctions;
+عام مرادف دوال_بناء_الرد = redisReplyObjectFunctions;
+عام مرادف redisReadTask = redisReadTask;
+عام مرادف مهمة_قراءة = redisReadTask;
+عام مرادف REDIS_READER_MAX_BUF = REDIS_READER_MAX_BUF;
+عام مرادف حد_مخزن_القارئ = REDIS_READER_MAX_BUF;
+عام مرادف REDIS_READER_MAX_ARRAY_ELEMENTS = REDIS_READER_MAX_ARRAY_ELEMENTS;
+عام مرادف حد_عناصر_المصفوفة = REDIS_READER_MAX_ARRAY_ELEMENTS;
+عام مرادف REDIS_READER_MAX_REPLY_DEPTH = REDIS_READER_MAX_REPLY_DEPTH;
+عام مرادف حد_تداخل_الرد = REDIS_READER_MAX_REPLY_DEPTH;

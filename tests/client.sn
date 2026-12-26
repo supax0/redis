@@ -1,0 +1,260 @@
+// The protocol without a connection, and a client against a server in the
+// same process, in plain text and over TLS. The identity and the roots of the
+// server were made by OpenSSL 3.0.13.
+import std.panicking;
+import std.env.environment;
+from std.path import join;
+import std.fs.read_file;
+import std.net.tcp;
+import std.net.socket_addr;
+import std.net.parser;
+import std.net.socket_names;
+import std.string.from_bytes;
+import std.ffi.c_str;
+from std.thread.functions import spawn_value;
+from std.thread.join_handle import join_value, value_join_handle;
+import tls.config;
+import tls.stream;
+import redis.command;
+import redis.connection;
+import redis.error;
+import redis.reader;
+import redis.reply;
+import redis.tls;
+
+def bytes_at(start: *u8, count: int): vector u8 {
+    let out: mutable vector u8 = [];
+    for i in 0..count { unsafe { append(out, *((start as u64 + i as u64) as *u8)); } };
+    return out;
+}
+
+def text_at(start: *u8, count: int): string {
+    let bytes: vector u8 = bytes_at(start, count);
+    return from_bytes(&bytes);
+}
+
+def next_reply(reader: *mutable redisReader): *mutable redisReply {
+    let found: mutable *mutable unit = 0 as *mutable unit;
+    assert(redisReaderGetReply(reader, &mutable found) == REDIS_OK);
+    unsafe { return found as *mutable redisReply; }
+}
+
+def feed(reader: *mutable redisReader, text: string): i32 {
+    let bytes: vector u8 = bytes_from_text(text);
+    return redisReaderFeed(reader, &bytes[0], length(bytes) as u64);
+}
+
+@@test
+def replies_are_read_from_bytes(): unit {
+    let reader: *mutable redisReader = redisReaderCreate();
+    assert(feed(reader, "*3\r\n:7\r\n$5\r\nhel") == REDIS_OK);
+    assert((next_reply(reader) as u64) == 0);
+    assert(feed(reader, "lo\r\n$-1\r\n-ERR no\r\n") == REDIS_OK);
+    let list: *mutable redisReply = next_reply(reader);
+    unsafe {
+        assert((*list).type_ == REDIS_REPLY_ARRAY && (*list).elements == 3);
+        let first: *mutable redisReply = *(*list).element;
+        assert((*first).type_ == REDIS_REPLY_INTEGER && (*first).integer == 7);
+        let second: *mutable redisReply = *((((*list).element as u64) + 8) as *mutable *mutable redisReply);
+        assert((*second).type_ == REDIS_REPLY_STRING && text_at((*second).str_, (*second).len as int) == "hello");
+        let third: *mutable redisReply = *((((*list).element as u64) + 16) as *mutable *mutable redisReply);
+        assert((*third).type_ == REDIS_REPLY_NIL);
+    }
+    unsafe { freeReplyObject(list as *mutable unit); }
+    let error: *mutable redisReply = next_reply(reader);
+    unsafe { assert((*error).type_ == REDIS_REPLY_ERROR && text_at((*error).str_, (*error).len as int) == "ERR no"); }
+    unsafe { freeReplyObject(error as *mutable unit); }
+    redisReaderFree(reader);
+}
+
+@@test
+def a_broken_reply_is_an_error(): unit {
+    let reader: *mutable redisReader = redisReaderCreate();
+    assert(feed(reader, "?\r\n") == REDIS_OK);
+    let found: mutable *mutable unit = 0 as *mutable unit;
+    assert(redisReaderGetReply(reader, &mutable found) == REDIS_ERR);
+    unsafe { assert((*reader).err == REDIS_ERR_PROTOCOL); }
+    redisReaderFree(reader);
+}
+
+@@test
+def a_command_carries_any_bytes(): unit {
+    let name: vector u8 = [83, 69, 84];
+    let key: vector u8 = [107];
+    let value: vector u8 = [0, 13, 10];
+    let words: mutable vector *u8 = [&name[0], &key[0], &value[0]];
+    let sizes: vector u64 = [3, 1, 3];
+    let out: mutable *mutable u8 = 0 as *mutable u8;
+    let count: i64 = redisFormatCommandArgv(&mutable out, 3, &mutable words[0], &sizes[0]) as i64;
+    let expected: mutable vector u8 = bytes_from_text("*3\r\n$3\r\nSET\r\n$1\r\nk\r\n$3\r\n");
+    append(expected, 0);
+    append(expected, 13);
+    append(expected, 10);
+    append(expected, 13);
+    append(expected, 10);
+    assert(bytes_at(out, count as int) == expected);
+    redisFreeCommand(out);
+}
+
+def fixture_path(name: string): string {
+    let base: mutable string = ".";
+    match get_environment_variable(&"SUPAX_MANIFEST_DIR") with | result.ok(option.some(folder)) -> { base := folder; } | _ -> { };
+    return join(&join(&base, &"tests/fixtures"), &name);
+}
+
+def zeros(count: int): vector u8 {
+    let out: mutable vector u8 = [];
+    for _ in 0..count { append(out, 0); };
+    return out;
+}
+
+def ping(): vector u8 { return bytes_from_text("*1\r\n$4\r\nPING\r\n"); }
+def pong(): vector u8 { return bytes_from_text("+PONG\r\n"); }
+
+// 0 when the client asked with a PING and then closed.
+def asked(buffer: &vector u8, count: int): int {
+    let start: *u8 = &(*buffer)[0];
+    let bytes: vector u8 = bytes_at(start, count);
+    if (bytes == ping()) { return 0; };
+    return -2;
+}
+
+def answer_plain(plain: tcp_stream): int {
+    let buffer: mutable vector u8 = zeros(64);
+    let status: int;
+    match tcp_read(&plain, &mutable buffer, 0, 64) with
+    | result.err(_) -> { return -1; }
+    | result.ok(count) -> { status := asked(&buffer, count); };
+    match tcp_write(&plain, &pong(), 0, 7) with | result.err(_) -> { return -1; } | result.ok(_) -> { };
+    match tcp_read(&plain, &mutable buffer, 0, 64) with
+    | result.err(_) -> { return -1; }
+    | result.ok(count) -> { if (count != 0) { return -3; }; };
+    match tcp_stream_close(plain) with | result.err(_) -> { return -1; } | result.ok(_) -> { return status; };
+}
+
+def answer_secure(plain: tcp_stream, config: &tls_server_config): int {
+    match tls_server_accept(plain, config) with
+    | result.err(error) -> { return error; }
+    | result.ok(secure) -> {
+        let buffer: mutable vector u8 = zeros(64);
+        let status: int;
+        match tls_read(&secure, &mutable buffer, 0, 64) with
+        | result.err(error) -> { return error; }
+        | result.ok(count) -> { status := asked(&buffer, count); };
+        match tls_write(&secure, &pong(), 0, 7) with | result.err(error) -> { return error; } | result.ok(_) -> { };
+        match tls_read(&secure, &mutable buffer, 0, 64) with
+        | result.err(error) -> { return error; }
+        | result.ok(count) -> { if (count != 0) { return -3; }; };
+        match tls_close(secure) with | result.err(error) -> { return error; } | result.ok(_) -> { return status; };
+    };
+}
+
+def server(): tls_server_config {
+    match read_bytes(&fixture_path("server_ec.p12")) with
+    | result.err(_) -> { panic("a fixture is missing"); }
+    | result.ok(identity) -> { return tls_server_config_new(tls_server_identity_pkcs12(identity, &"sultanc-test")); };
+}
+
+def serve(listener: tcp_listener, secure: bool): int {
+    match tcp_accept(&listener) with
+    | result.err(_) -> { return -1; }
+    | result.ok(plain) -> {
+        if (secure) { return answer_secure(plain, &server()); };
+        return answer_plain(plain);
+    };
+}
+
+// Connects a client to a server of one connection; the server's result.
+def with_server(secure: bool, client: fn(i32): unit): int {
+    match parse_socket_addr(&"127.0.0.1:0") with
+    | result.err(_) -> { panic("no address"); }
+    | result.ok(any_port) -> {
+        match tcp_bind(&any_port, 1) with
+        | result.err(_) -> { panic("no listener"); }
+        | result.ok(listener) -> {
+            match tcp_listener_local_addr(&listener) with
+            | result.err(_) -> { panic("no address"); }
+            | result.ok(address) -> {
+                match spawn_value(fn(): int -> serve(listener, secure)) with
+                | result.err(_) -> { panic("no thread"); }
+                | result.ok(started) -> {
+                    let running: mutable value_join_handle<int> = started;
+                    client(socket_addr_port(&address) as i32);
+                    match join_value(&mutable running) with
+                    | option.some(status) -> { return status; }
+                    | option.none -> { panic("the server stopped"); };
+                };
+            };
+        };
+    };
+}
+
+def connect(port: i32): *mutable redisContext {
+    let host: vector u8 = nul_terminated_bytes_from_text("127.0.0.1");
+    let context: *mutable redisContext = redisConnect(&host[0], port);
+    assert((context as u64) != 0);
+    unsafe { assert((*context).err == 0); }
+    return context;
+}
+
+def ping_server(context: *mutable redisContext): unit {
+    let word: vector u8 = nul_terminated_bytes_from_text("PING");
+    let found: *mutable unit = redisCommand(context, &word[0]);
+    assert((found as u64) != 0);
+    let answer: *mutable redisReply;
+    unsafe { answer := found as *mutable redisReply; }
+    unsafe { assert((*answer).type_ == REDIS_REPLY_STATUS && text_at((*answer).str_, (*answer).len as int) == "PONG"); }
+    freeReplyObject(found);
+}
+
+def talk_plain(port: i32): unit {
+    let context: *mutable redisContext = connect(port);
+    ping_server(context);
+    redisFree(context);
+}
+
+@@test
+def a_command_gets_its_reply(): unit { assert(with_server(false, talk_plain) == 0); }
+
+def tls_context(name: string, error: *mutable redisSSLContextError): *mutable redisSSLContext {
+    let roots: vector u8 = nul_terminated_bytes_from_text(fixture_path("roots.pem"));
+    let host: vector u8 = nul_terminated_bytes_from_text(name);
+    let missing: *u8 = 0 as *u8;
+    return redisCreateSSLContext(&roots[0], missing, missing, missing, &host[0], error);
+}
+
+def talk_secure(port: i32): unit {
+    let error: mutable redisSSLContextError = 0;
+    let settings: *mutable redisSSLContext = tls_context("localhost", &mutable error);
+    assert((settings as u64) != 0);
+    let context: *mutable redisContext = connect(port);
+    assert(redisInitiateSSLWithContext(context, settings) == REDIS_OK);
+    ping_server(context);
+    redisFree(context);
+    redisFreeSSLContext(settings);
+}
+
+def talk_to_another_name(port: i32): unit {
+    let error: mutable redisSSLContextError = 0;
+    let settings: *mutable redisSSLContext = tls_context("example.org", &mutable error);
+    let context: *mutable redisContext = connect(port);
+    assert(redisInitiateSSLWithContext(context, settings) == REDIS_ERR);
+    unsafe { assert((*context).err == REDIS_ERR_IO); }
+    redisFree(context);
+    redisFreeSSLContext(settings);
+}
+
+@@test
+def tls_reaches_only_the_named_server(): unit {
+    enable_tls();
+    assert(with_server(true, talk_secure) == 0);
+    assert(with_server(true, talk_to_another_name) < 0);
+}
+
+@@test
+def verification_needs_a_name(): unit {
+    enable_tls();
+    let error: mutable redisSSLContextError = 0;
+    assert((tls_context("", &mutable error) as u64) == 0);
+    assert((error as int) == (REDIS_SSL_CTX_VERIFY_NAME_FAILED as int));
+}

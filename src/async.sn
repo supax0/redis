@@ -1,0 +1,52 @@
+// Connections driven by an event loop, with a callback for each reply.
+استورد ريديس.أسماء;
+
+عام مرادف redisAsyncContext = redisAsyncContext;
+عام مرادف سياق_لا_متزامن = redisAsyncContext;
+عام مرادف redisAsyncConnect = redisAsyncConnect;
+عام مرادف اتصل_لا_متزامنا = redisAsyncConnect;
+عام مرادف redisAsyncConnectWithOptions = redisAsyncConnectWithOptions;
+عام مرادف اتصل_لا_متزامنا_بخيارات = redisAsyncConnectWithOptions;
+عام مرادف redisAsyncConnectBind = redisAsyncConnectBind;
+عام مرادف اتصل_لا_متزامنا_من_عنوان = redisAsyncConnectBind;
+عام مرادف redisAsyncConnectBindWithReuse = redisAsyncConnectBindWithReuse;
+عام مرادف اتصل_لا_متزامنا_من_عنوان_معاد = redisAsyncConnectBindWithReuse;
+عام مرادف redisAsyncConnectUnix = redisAsyncConnectUnix;
+عام مرادف اتصل_لا_متزامنا_بمقبس_محلي = redisAsyncConnectUnix;
+عام مرادف redisAsyncSetTimeout = redisAsyncSetTimeout;
+عام مرادف اضبط_المهلة_لا_متزامنا = redisAsyncSetTimeout;
+عام مرادف redisAsyncDisconnect = redisAsyncDisconnect;
+عام مرادف اقطع_لا_متزامنا = redisAsyncDisconnect;
+عام مرادف redisAsyncFree = redisAsyncFree;
+عام مرادف حرر_السياق_لا_متزامنا = redisAsyncFree;
+
+عام مرادف redisAsyncCommand = redisAsyncCommand;
+عام مرادف أرسل_أمرا_لا_متزامنا = redisAsyncCommand;
+عام مرادف redisAsyncCommandArgv = redisAsyncCommandArgv;
+عام مرادف أرسل_أمرا_لا_متزامنا_بمعطيات = redisAsyncCommandArgv;
+عام مرادف redisAsyncFormattedCommand = redisAsyncFormattedCommand;
+عام مرادف أرسل_أمرا_منسقا_لا_متزامنا = redisAsyncFormattedCommand;
+
+عام مرادف redisAsyncSetConnectCallback = redisAsyncSetConnectCallback;
+عام مرادف اضبط_رد_نداء_الاتصال = redisAsyncSetConnectCallback;
+عام مرادف redisAsyncSetConnectCallbackNC = redisAsyncSetConnectCallbackNC;
+عام مرادف اضبط_رد_نداء_الاتصال_بسياق_متغير = redisAsyncSetConnectCallbackNC;
+عام مرادف redisAsyncSetDisconnectCallback = redisAsyncSetDisconnectCallback;
+عام مرادف اضبط_رد_نداء_القطع = redisAsyncSetDisconnectCallback;
+عام مرادف redisAsyncSetPushCallback = redisAsyncSetPushCallback;
+عام مرادف اضبط_رد_نداء_الدفع_لا_متزامنا = redisAsyncSetPushCallback;
+عام مرادف redisCallback = redisCallback;
+عام مرادف رد_نداء = redisCallback;
+عام مرادف redisCallbackList = redisCallbackList;
+عام مرادف قائمة_ردود_النداء = redisCallbackList;
+
+عام مرادف redisAsyncHandleRead = redisAsyncHandleRead;
+عام مرادف عالج_جاهزية_القراءة = redisAsyncHandleRead;
+عام مرادف redisAsyncHandleWrite = redisAsyncHandleWrite;
+عام مرادف عالج_جاهزية_الكتابة = redisAsyncHandleWrite;
+عام مرادف redisAsyncHandleTimeout = redisAsyncHandleTimeout;
+عام مرادف عالج_انتهاء_المهلة = redisAsyncHandleTimeout;
+عام مرادف redisAsyncRead = redisAsyncRead;
+عام مرادف اقرأ_لا_متزامنا = redisAsyncRead;
+عام مرادف redisAsyncWrite = redisAsyncWrite;
+عام مرادف اكتب_لا_متزامنا = redisAsyncWrite;

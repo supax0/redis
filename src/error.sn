@@ -1,0 +1,19 @@
+// The results of functions and the kinds of errors a context or a reader holds.
+استورد ريديس.أسماء;
+
+عام مرادف REDIS_OK = REDIS_OK;
+عام مرادف نجاح = REDIS_OK;
+عام مرادف REDIS_ERR = REDIS_ERR;
+عام مرادف فشل_العملية = REDIS_ERR;
+عام مرادف REDIS_ERR_IO = REDIS_ERR_IO;
+عام مرادف خطأ_قراءة_أو_كتابة = REDIS_ERR_IO;
+عام مرادف REDIS_ERR_EOF = REDIS_ERR_EOF;
+عام مرادف خطأ_نهاية_الاتصال = REDIS_ERR_EOF;
+عام مرادف REDIS_ERR_PROTOCOL = REDIS_ERR_PROTOCOL;
+عام مرادف خطأ_بروتوكول = REDIS_ERR_PROTOCOL;
+عام مرادف REDIS_ERR_OOM = REDIS_ERR_OOM;
+عام مرادف خطأ_نفاد_الذاكرة = REDIS_ERR_OOM;
+عام مرادف REDIS_ERR_TIMEOUT = REDIS_ERR_TIMEOUT;
+عام مرادف خطأ_انتهاء_المهلة = REDIS_ERR_TIMEOUT;
+عام مرادف REDIS_ERR_OTHER = REDIS_ERR_OTHER;
+عام مرادف خطأ_آخر = REDIS_ERR_OTHER;

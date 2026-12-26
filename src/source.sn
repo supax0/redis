@@ -1,0 +1,13 @@
+// The files of hiredis and the TLS functions of this package, compiled with
+// the program.
+عام استورد "hiredis/alloc.c";
+عام استورد "hiredis/async.c";
+عام استورد "hiredis/hiredis.c";
+@@تكوين(ليس(ويندوز))
+عام استورد "hiredis/net.c";
+@@تكوين(ويندوز)
+عام استورد "hiredis/net.c" اربط "ws2_32";
+عام استورد "hiredis/read.c";
+عام استورد "hiredis/sds.c";
+عام استورد "hiredis/sockcompat.c";
+عام استورد "redis_tls.c";

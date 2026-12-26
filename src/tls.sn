@@ -1,0 +1,63 @@
+// TLS on a connection.
+استورد ريديس.أسماء;
+من ريديس.مصدر استورد redisSetTLSFunctions;
+استورد جسر_تي_إل_إس.اتصال;
+استورد جسر_تي_إل_إس.أخطاء;
+
+عام مرادف redisSSLContext = redisSSLContext;
+عام مرادف سياق_تي_إل_إس = redisSSLContext;
+عام مرادف redisSSLOptions = redisSSLOptions;
+عام مرادف خيارات_تي_إل_إس = redisSSLOptions;
+عام مرادف redisCreateSSLContext = redisCreateSSLContext;
+عام مرادف أنشئ_سياق_تي_إل_إس = redisCreateSSLContext;
+عام مرادف redisCreateSSLContextWithOptions = redisCreateSSLContextWithOptions;
+عام مرادف أنشئ_سياق_تي_إل_إس_بخيارات = redisCreateSSLContextWithOptions;
+عام مرادف redisInitiateSSLWithContext = redisInitiateSSLWithContext;
+عام مرادف ابدأ_تي_إل_إس = redisInitiateSSLWithContext;
+عام مرادف redisFreeSSLContext = redisFreeSSLContext;
+عام مرادف حرر_سياق_تي_إل_إس = redisFreeSSLContext;
+عام مرادف REDIS_SSL_VERIFY_NONE = REDIS_SSL_VERIFY_NONE;
+عام مرادف بلا_تحقق = REDIS_SSL_VERIFY_NONE;
+عام مرادف REDIS_SSL_VERIFY_PEER = REDIS_SSL_VERIFY_PEER;
+عام مرادف تحقق_من_الخادم = REDIS_SSL_VERIFY_PEER;
+عام مرادف REDIS_SSL_VERIFY_FAIL_IF_NO_PEER_CERT = REDIS_SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+عام مرادف افشل_بلا_شهادة_الطرف = REDIS_SSL_VERIFY_FAIL_IF_NO_PEER_CERT;
+عام مرادف REDIS_SSL_VERIFY_CLIENT_ONCE = REDIS_SSL_VERIFY_CLIENT_ONCE;
+عام مرادف تحقق_من_العميل_مرة = REDIS_SSL_VERIFY_CLIENT_ONCE;
+عام مرادف REDIS_SSL_VERIFY_POST_HANDSHAKE = REDIS_SSL_VERIFY_POST_HANDSHAKE;
+عام مرادف تحقق_بعد_المصافحة = REDIS_SSL_VERIFY_POST_HANDSHAKE;
+
+عام مرادف redisSSLContextError = redisSSLContextError;
+عام مرادف خطأ_سياق_تي_إل_إس = redisSSLContextError;
+عام مرادف redisSSLContextGetError = redisSSLContextGetError;
+عام مرادف نص_خطأ_سياق_تي_إل_إس = redisSSLContextGetError;
+عام مرادف REDIS_SSL_CTX_NONE = REDIS_SSL_CTX_NONE;
+عام مرادف بلا_خطأ_في_السياق = REDIS_SSL_CTX_NONE;
+عام مرادف REDIS_SSL_CTX_CREATE_FAILED = REDIS_SSL_CTX_CREATE_FAILED;
+عام مرادف خطأ_إنشاء_السياق = REDIS_SSL_CTX_CREATE_FAILED;
+عام مرادف REDIS_SSL_CTX_CERT_KEY_REQUIRED = REDIS_SSL_CTX_CERT_KEY_REQUIRED;
+عام مرادف خطأ_شهادة_بلا_مفتاح = REDIS_SSL_CTX_CERT_KEY_REQUIRED;
+عام مرادف REDIS_SSL_CTX_CA_CERT_LOAD_FAILED = REDIS_SSL_CTX_CA_CERT_LOAD_FAILED;
+عام مرادف خطأ_قراءة_شهادة_الجهة = REDIS_SSL_CTX_CA_CERT_LOAD_FAILED;
+عام مرادف REDIS_SSL_CTX_CLIENT_CERT_LOAD_FAILED = REDIS_SSL_CTX_CLIENT_CERT_LOAD_FAILED;
+عام مرادف خطأ_قراءة_شهادة_العميل = REDIS_SSL_CTX_CLIENT_CERT_LOAD_FAILED;
+عام مرادف REDIS_SSL_CTX_CLIENT_DEFAULT_CERT_FAILED = REDIS_SSL_CTX_CLIENT_DEFAULT_CERT_FAILED;
+عام مرادف خطأ_مجلد_الشهادات_الافتراضي = REDIS_SSL_CTX_CLIENT_DEFAULT_CERT_FAILED;
+عام مرادف REDIS_SSL_CTX_PRIVATE_KEY_LOAD_FAILED = REDIS_SSL_CTX_PRIVATE_KEY_LOAD_FAILED;
+عام مرادف خطأ_قراءة_المفتاح_الخاص = REDIS_SSL_CTX_PRIVATE_KEY_LOAD_FAILED;
+عام مرادف REDIS_SSL_CTX_OS_CERTSTORE_OPEN_FAILED = REDIS_SSL_CTX_OS_CERTSTORE_OPEN_FAILED;
+عام مرادف خطأ_فتح_مخزن_شهادات_النظام = REDIS_SSL_CTX_OS_CERTSTORE_OPEN_FAILED;
+عام مرادف REDIS_SSL_CTX_OS_CERT_ADD_FAILED = REDIS_SSL_CTX_OS_CERT_ADD_FAILED;
+عام مرادف خطأ_إضافة_شهادة_النظام = REDIS_SSL_CTX_OS_CERT_ADD_FAILED;
+عام مرادف REDIS_SSL_CTX_VERIFY_NAME_FAILED = REDIS_SSL_CTX_VERIFY_NAME_FAILED;
+عام مرادف خطأ_اسم_الخادم_المتوقع = REDIS_SSL_CTX_VERIFY_NAME_FAILED;
+
+// Gives the library the TLS functions. Called once, before the first context.
+عام عرف فعل_تي_إل_إس(): فراغ {
+    redisSetTLSFunctions(
+        بدائي_عنوان_دالة_سي(افتح_اتصالا_لسي)، بدائي_عنوان_دالة_سي(اقرأ_اتصالا_لسي)،
+        بدائي_عنوان_دالة_سي(المعلق_في_اتصال_لسي)، بدائي_عنوان_دالة_سي(اكتب_اتصالا_لسي)،
+        بدائي_عنوان_دالة_سي(أغلق_اتصالا_لسي)، بدائي_عنوان_دالة_سي(اكتب_نص_الخطأ_لسي)
+    );
+}
+عام مرادف enable_tls = فعل_تي_إل_إس;

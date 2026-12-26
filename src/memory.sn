@@ -1,0 +1,9 @@
+// The memory functions the library uses.
+استورد ريديس.أسماء;
+
+عام مرادف hiredisAllocFuncs = hiredisAllocFuncs;
+عام مرادف دوال_الذاكرة = hiredisAllocFuncs;
+عام مرادف hiredisSetAllocators = hiredisSetAllocators;
+عام مرادف اضبط_دوال_الذاكرة = hiredisSetAllocators;
+عام مرادف hiredisResetAllocators = hiredisResetAllocators;
+عام مرادف استعد_دوال_الذاكرة = hiredisResetAllocators;

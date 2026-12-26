@@ -1,0 +1,35 @@
+// Replies and their types.
+استورد ريديس.أسماء;
+
+عام مرادف redisReply = redisReply;
+عام مرادف رد = redisReply;
+عام مرادف freeReplyObject = freeReplyObject;
+عام مرادف حرر_الرد = freeReplyObject;
+عام مرادف REDIS_REPLY_STRING = REDIS_REPLY_STRING;
+عام مرادف رد_نص = REDIS_REPLY_STRING;
+عام مرادف REDIS_REPLY_ARRAY = REDIS_REPLY_ARRAY;
+عام مرادف رد_مصفوفة = REDIS_REPLY_ARRAY;
+عام مرادف REDIS_REPLY_INTEGER = REDIS_REPLY_INTEGER;
+عام مرادف رد_عدد = REDIS_REPLY_INTEGER;
+عام مرادف REDIS_REPLY_NIL = REDIS_REPLY_NIL;
+عام مرادف رد_معدوم = REDIS_REPLY_NIL;
+عام مرادف REDIS_REPLY_STATUS = REDIS_REPLY_STATUS;
+عام مرادف رد_حالة = REDIS_REPLY_STATUS;
+عام مرادف REDIS_REPLY_ERROR = REDIS_REPLY_ERROR;
+عام مرادف رد_خطأ = REDIS_REPLY_ERROR;
+عام مرادف REDIS_REPLY_DOUBLE = REDIS_REPLY_DOUBLE;
+عام مرادف رد_عدد_عشري = REDIS_REPLY_DOUBLE;
+عام مرادف REDIS_REPLY_BOOL = REDIS_REPLY_BOOL;
+عام مرادف رد_منطقي = REDIS_REPLY_BOOL;
+عام مرادف REDIS_REPLY_MAP = REDIS_REPLY_MAP;
+عام مرادف رد_خريطة = REDIS_REPLY_MAP;
+عام مرادف REDIS_REPLY_SET = REDIS_REPLY_SET;
+عام مرادف رد_مجموعة = REDIS_REPLY_SET;
+عام مرادف REDIS_REPLY_ATTR = REDIS_REPLY_ATTR;
+عام مرادف رد_سمات = REDIS_REPLY_ATTR;
+عام مرادف REDIS_REPLY_PUSH = REDIS_REPLY_PUSH;
+عام مرادف رد_دفع = REDIS_REPLY_PUSH;
+عام مرادف REDIS_REPLY_BIGNUM = REDIS_REPLY_BIGNUM;
+عام مرادف رد_عدد_كبير = REDIS_REPLY_BIGNUM;
+عام مرادف REDIS_REPLY_VERB = REDIS_REPLY_VERB;
+عام مرادف رد_نص_بنوع = REDIS_REPLY_VERB;

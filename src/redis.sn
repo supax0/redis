@@ -1,0 +1,12 @@
+// hiredis: every module names the declarations of one part of the library.
+module async { ar: غير_متزامن };
+module command { ar: أوامر };
+module connection { ar: اتصال };
+module error { ar: أخطاء };
+module memory { ar: ذاكرة };
+module names { ar: أسماء };
+module reader { ar: قراءة };
+module reply { ar: ردود };
+module source { ar: مصدر };
+module text { ar: نصوص };
+module tls { ar: تي_إل_إس };

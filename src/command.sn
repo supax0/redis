@@ -1,0 +1,33 @@
+// Commands: sending one and taking its reply, or sending several before reading.
+استورد ريديس.أسماء;
+
+عام مرادف redisCommand = redisCommand;
+عام مرادف نفذ_أمرا = redisCommand;
+عام مرادف redisCommandArgv = redisCommandArgv;
+عام مرادف نفذ_أمرا_بمعطيات = redisCommandArgv;
+
+عام مرادف redisAppendCommand = redisAppendCommand;
+عام مرادف أضف_أمرا = redisAppendCommand;
+عام مرادف redisAppendCommandArgv = redisAppendCommandArgv;
+عام مرادف أضف_أمرا_بمعطيات = redisAppendCommandArgv;
+عام مرادف redisAppendFormattedCommand = redisAppendFormattedCommand;
+عام مرادف أضف_أمرا_منسقا = redisAppendFormattedCommand;
+عام مرادف redisGetReply = redisGetReply;
+عام مرادف خذ_الرد = redisGetReply;
+عام مرادف redisGetReplyFromReader = redisGetReplyFromReader;
+عام مرادف خذ_الرد_من_القارئ = redisGetReplyFromReader;
+عام مرادف redisBufferRead = redisBufferRead;
+عام مرادف اقرأ_إلى_المخزن = redisBufferRead;
+عام مرادف redisBufferWrite = redisBufferWrite;
+عام مرادف اكتب_المخزن = redisBufferWrite;
+
+عام مرادف redisFormatCommand = redisFormatCommand;
+عام مرادف نسق_أمرا = redisFormatCommand;
+عام مرادف redisFormatCommandArgv = redisFormatCommandArgv;
+عام مرادف نسق_أمرا_بمعطيات = redisFormatCommandArgv;
+عام مرادف redisFormatSdsCommandArgv = redisFormatSdsCommandArgv;
+عام مرادف نسق_أمرا_بمعطيات_كنص_متغير = redisFormatSdsCommandArgv;
+عام مرادف redisFreeCommand = redisFreeCommand;
+عام مرادف حرر_أمرا_منسقا = redisFreeCommand;
+عام مرادف redisFreeSdsCommand = redisFreeSdsCommand;
+عام مرادف حرر_أمرا_منسقا_كنص_متغير = redisFreeSdsCommand;
